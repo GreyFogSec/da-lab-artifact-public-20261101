@@ -1,0 +1,18 @@
+name: Synthetic pull request target policy probe
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  inert-probe:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    steps:
+      - name: Record whether the job crossed policy admission
+        run: |
+          echo 'pull_request_target_job_executed=yes'
+          echo "initiating_actor=${{ github.actor }}"
+          echo "head_repository=${{ github.event.pull_request.head.repo.full_name }}"
